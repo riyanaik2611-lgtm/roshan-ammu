@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roshan &amp; Ammu &mdash; God First, Always</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Uncial+Antiqua&family=Great+Vibes&family=Cinzel+Decorative:wght@400;700;900&family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --ink: #0c0804;
+  --vellum: #f7eed8;
+  --vellum2: #efe0bc;
+  --gold: #d4a017;
+  --gold2: #f2c84b;
+  --gold3: #8b6914;
+  --crimson: #8b1a2a;
+  --crimson2: #c0392b;
+  --azure: #0a2a5e;
+  --azure2: #1a3f8a;
+  --lapis: #1b3f72;
+  --silver: #c8c0b0;
+  --glow: rgba(212,160,23,0.6);
+}
+
+body {
+  background: var(--ink);
+  color: var(--vellum);
+  font-family: 'Spectral', serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ===== CURSOR ===== */
+#cur {
+  position: fixed; width: 14px; height: 14px;
+  background: var(--gold2); border-radius: 50%;
+  pointer-events: none; z-index: 99999;
+  transform: translate(-50%,-50%);
+  box-shadow: 0 0 12px var(--gold2), 0 0 30px rgba(242,200,75,0.4);
+  transition: transform 0.08s;
+}
+#cur2 {
+  position: fixed; width: 36px; height: 36px;
+  border: 1px solid rgba(212,160,23,0.5);
+  border-radius: 50%;
+  pointer-events: none; z-index: 99998;
+  transform: translate(-50%,-50%);
+  transition: all 0.25s ease;
+}
+
+/* ===== CANVAS ===== */
+#bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* ===== ORNAMENTAL BORDER FRAME ===== */
+.page-frame {
+  position: fixed; inset: 12px;
+  border: 1px solid rgba(212,160,23,0.18);
+  pointer-events: none; z-index: 5;
+}
+.page-frame::before {
+  content: '';
+  position: absolute; inset: 4px;
+  border: 1px solid rgba(212,160,23,0.08);
+}
+.corner {
+  position: fixed; width: 60px; height: 60px;
+  z-index: 6; pointer-events: none;
+  color: var(--gold3); font-size: 40px; line-height: 1;
+  opacity: 0.5;
+}
+.corner-tl { top: 8px; left: 8px; }
+.corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+.corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+.corner-br { bottom: 8px; right: 8px; transform: scale(-1); }
+
+/* ===== NAV DOTS ===== */
+.nav {
+  position: fixed; right: 28px; top: 50%;
+  transform: translateY(-50%);
+  z-index: 100; display: flex; flex-direction: column; gap: 14px;
+}
+.nd {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(212,160,23,0.25);
+  border: 1px solid rgba(212,160,23,0.5);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.nd.on, .nd:hover {
+  background: var(--gold2);
+  box-shadow: 0 0 10px var(--gold);
+  transform: scale(1.5);
+}
+@media(max-width:768px){ .nav { display: none; } }
+
+/* ===== SECTIONS ===== */
+section {
+  position: relative; z-index: 10;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 100px 24px;
+  overflow: hidden;
+}
+
+/* ===== HERO ===== */
+#s0 { background: radial-gradient(ellipse at 50% 35%, #1a2f6e 0%, #0d1535 45%, var(--ink) 100%); }
+
+.hero-cross {
+  font-size: 6rem; color: var(--gold2);
+  filter: drop-shadow(0 0 20px var(--gold)) drop-shadow(0 0 60px rgba(212,160,23,0.3));
+  animation: divineGlow 3s ease-in-out infinite;
+  margin-bottom: 24px;
+  display: block; text-align: center;
+}
+@keyframes divineGlow {
+  0%,100% { filter: drop-shadow(0 0 20px var(--gold)) drop-shadow(0 0 60px rgba(212,160,23,0.3)); }
+  50% { filter: drop-shadow(0 0 40px var(--gold2)) drop-shadow(0 0 100px rgba(242,200,75,0.5)) drop-shadow(0 0 180px rgba(212,160,23,0.2)); }
+}
+
+.hero-main {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(2.2rem, 7vw, 6rem);
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.1;
+  background: linear-gradient(180deg, var(--gold2) 0%, var(--gold) 50%, var(--gold3) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.8));
+}
+
+.hero-script {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  color: var(--crimson2);
+  text-align: center;
+  margin-top: 12px;
+  filter: drop-shadow(0 0 12px rgba(192,57,43,0.4));
+  animation: scriptFade 4s ease-in-out infinite alternate;
+}
+@keyframes scriptFade {
+  from { opacity: 0.8; }
+  to { opacity: 1; filter: drop-shadow(0 0 20px rgba(192,57,43,0.6)); }
+}
+
+.ornament-row {
+  display: flex; align-items: center; gap: 16px;
+  margin: 28px auto; max-width: 500px; width: 100%;
+}
+.ornament-row::before, .ornament-row::after {
+  content: '';
+  flex: 1; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold3), var(--gold), var(--gold3), transparent);
+}
+.ornament-sym { color: var(--gold); font-size: 1.4rem; }
+
+/* ===== MANUSCRIPT CARD ===== */
+.mcard {
+  background: linear-gradient(145deg, rgba(10,42,94,0.85) 0%, rgba(12,8,4,0.92) 100%);
+  border: 1px solid rgba(212,160,23,0.3);
+  border-radius: 2px;
+  padding: 50px 44px;
+  max-width: 880px; width: 100%;
+  position: relative;
+  box-shadow: 0 0 0 1px rgba(212,160,23,0.08), 0 30px 80px rgba(0,0,0,0.7), inset 0 0 40px rgba(10,42,94,0.3);
+}
+.mcard::before, .mcard::after {
+  content: '';
+  position: absolute;
+  width: 30px; height: 30px;
+  border-color: var(--gold3);
+  border-style: solid;
+  opacity: 0.6;
+}
+.mcard::before { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+.mcard::after  { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+
+/* second inner corners */
+.mcard .ic1, .mcard .ic2 {
+  position: absolute;
+  width: 20px; height: 20px;
+  border-color: rgba(212,160,23,0.4);
+  border-style: solid;
+}
+.mcard .ic1 { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+.mcard .ic2 { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+
+/* ===== VERSE BOX ===== */
+.vbox {
+  border-left: 3px solid var(--gold);
+  background: linear-gradient(135deg, rgba(212,160,23,0.07), rgba(139,26,42,0.05));
+  padding: 28px 32px;
+  margin: 32px 0;
+  border-radius: 0 8px 8px 0;
+  position: relative;
+}
+.vbox::before {
+  content: '\201C';
+  position: absolute; top: -30px; left: 8px;
+  font-size: 9rem; color: var(--gold3); opacity: 0.1;
+  font-family: 'Libre Baskerville', serif; line-height: 1;
+}
+.vt {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  color: var(--gold2);
+  line-height: 1.9; margin-bottom: 10px;
+}
+.vr {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.7rem; letter-spacing: 0.1em;
+  color: var(--crimson2); opacity: 0.9;
+}
+
+/* ===== BODY TEXT ===== */
+.bt {
+  font-family: 'Spectral', serif;
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  line-height: 2; color: rgba(247,238,216,0.88);
+  font-weight: 300;
+}
+.bt em { color: var(--gold2); font-style: italic; }
+.bt strong { color: #e87a8a; font-weight: 600; }
+
+/* ===== SECTION LABELS ===== */
+.slabel {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.65rem; letter-spacing: 0.45em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 14px; opacity: 0.75;
+  text-align: center;
+}
+.stitle {
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+  font-weight: 700; line-height: 1.2; margin-bottom: 28px;
+}
+.stitle .g { color: var(--gold2); }
+.stitle .r { color: #e87a8a; }
+
+/* ===== HEARTBEAT ===== */
+.hb {
+  display: inline-block;
+  animation: hbpulse 1.3s ease-in-out infinite;
+  color: var(--crimson2);
+}
+@keyframes hbpulse {
+  0%,100%{ transform: scale(1); }
+  15%{ transform: scale(1.3); }
+  30%{ transform: scale(1); }
+  45%{ transform: scale(1.15); }
+  60%{ transform: scale(1); }
+}
+
+/* ===== NAMES SECTION ===== */
+#s1 { background: linear-gradient(180deg, var(--ink) 0%, rgba(10,42,94,0.4) 50%, var(--ink) 100%); }
+
+.namepair {
+  display: flex; align-items: center;
+  justify-content: center; gap: 32px;
+  flex-wrap: wrap; margin: 40px 0;
+}
+.namebadge {
+  background: linear-gradient(135deg, rgba(10,42,94,0.6), rgba(139,26,42,0.3));
+  border: 1px solid rgba(212,160,23,0.35);
+  border-radius: 100px; padding: 22px 54px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.namebadge::after {
+  content: '';
+  position: absolute; top: -50%; left: -60%;
+  width: 35px; height: 200%;
+  background: rgba(255,255,255,0.07);
+  transform: rotate(22deg);
+  animation: sheen 4.5s ease-in-out infinite;
+}
+@keyframes sheen { 0%,100%{left:-60%} 55%{left:160%} }
+.nb-role {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.58rem; letter-spacing: 0.3em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 4px;
+}
+.nb-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  color: white; font-weight: 400;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.2));
+}
+.hconn {
+  font-size: 3.2rem;
+  animation: hbpulse 1.3s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px rgba(192,57,43,0.7));
+}
+
+/* ===== GOD SECTION ===== */
+#s2 { background: radial-gradient(ellipse at center, rgba(10,42,94,0.7) 0%, var(--ink) 70%); }
+
+.godcircle {
+  width: 110px; height: 110px;
+  background: radial-gradient(circle, var(--gold2), var(--gold), var(--gold3));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.5rem; margin: 0 auto 28px;
+  box-shadow: 0 0 30px var(--gold), 0 0 80px rgba(212,160,23,0.35), 0 0 150px rgba(212,160,23,0.15);
+  animation: godpulse 3.5s ease-in-out infinite;
+}
+@keyframes godpulse {
+  0%,100%{ box-shadow: 0 0 30px var(--gold), 0 0 80px rgba(212,160,23,0.35); }
+  50%{ box-shadow: 0 0 60px var(--gold2), 0 0 130px rgba(212,160,23,0.6), 0 0 220px rgba(212,160,23,0.25); }
+}
+
+/* ===== KABADDI ===== */
+#s3 { background: linear-gradient(180deg, var(--ink) 0%, rgba(139,26,42,0.15) 50%, var(--ink) 100%); }
+
+.warrtitle {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-weight: 900; color: var(--gold2);
+  text-align: center; margin-bottom: 10px;
+  filter: drop-shadow(0 0 20px rgba(212,160,23,0.4));
+}
+.trophyrow {
+  display: flex; justify-content: center;
+  gap: 18px; font-size: 2.8rem; margin: 18px 0;
+  animation: trophyshine 2.5s ease-in-out infinite alternate;
+}
+@keyframes trophyshine {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.6) drop-shadow(0 0 14px var(--gold)); }
+}
+
+.highlight-box {
+  background: linear-gradient(135deg, rgba(212,160,23,0.1), rgba(139,26,42,0.08));
+  border: 1px solid rgba(212,160,23,0.4);
+  border-radius: 4px; padding: 28px 36px;
+  margin: 28px 0; text-align: center;
+  position: relative;
+}
+.highlight-box::before {
+  content: '';
+  position: absolute; inset: 3px;
+  border: 1px solid rgba(212,160,23,0.12);
+  border-radius: 2px; pointer-events: none;
+}
+
+/* ===== COMFORT ===== */
+#s4 { background: linear-gradient(180deg, var(--ink) 0%, rgba(139,26,42,0.12) 50%, var(--ink) 100%); }
+
+.hugicon {
+  text-align: center; font-size: 5rem; margin: 16px 0;
+  animation: hugrock 2.5s ease-in-out infinite;
+}
+@keyframes hugrock {
+  0%,100%{ transform: scale(1) rotate(-4deg); }
+  50%{ transform: scale(1.1) rotate(4deg); }
+}
+
+/* ===== LETTER ===== */
+#s5 { background: radial-gradient(ellipse at 25% 55%, rgba(139,26,42,0.08), transparent 55%), var(--ink); }
+
+.letter {
+  background: linear-gradient(170deg, rgba(247,238,216,0.04), rgba(247,238,216,0.01));
+  border: 1px solid rgba(212,160,23,0.2);
+  border-radius: 2px;
+  padding: 60px 54px;
+  max-width: 800px; width: 100%;
+  position: relative;
+  box-shadow: 0 30px 100px rgba(0,0,0,0.6);
+}
+.letter::before {
+  content: '';
+  position: absolute; top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 1px; height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(212,160,23,0.1), transparent);
+}
+.ldate {
+  font-family: 'Great Vibes', cursive;
+  color: var(--gold); font-size: 1.1rem;
+  text-align: right; margin-bottom: 28px; opacity: 0.7;
+}
+.lgreet {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  color: #e87a8a; margin-bottom: 24px;
+}
+.lbody {
+  font-family: 'Spectral', serif;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 2.1; color: rgba(247,238,216,0.85);
+  font-weight: 300;
+}
+.lsign {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--gold2); text-align: right;
+  margin-top: 32px;
+}
+
+/* ===== VERSES GRID ===== */
+#s6 { background: var(--ink); }
+
+.vgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px; max-width: 1200px; width: 100%;
+  margin-top: 48px;
+}
+.vcard {
+  background: linear-gradient(145deg, rgba(12,8,4,0.95), rgba(10,42,94,0.7));
+  border: 1px solid rgba(212,160,23,0.22);
+  border-radius: 2px; padding: 32px 28px;
+  position: relative; overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.vcard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(212,160,23,0.4);
+}
+.vcard .vnum {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 2.8rem; color: var(--gold3);
+  opacity: 0.15; position: absolute;
+  top: 8px; right: 16px; line-height: 1;
+}
+.vcard .vico { font-size: 1.8rem; margin-bottom: 14px; }
+.vcard .vvt {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic; font-size: 1rem;
+  color: var(--gold2); line-height: 1.75; margin-bottom: 10px;
+}
+.vcard .vvr {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.6rem; letter-spacing: 0.12em;
+  color: #e87a8a; text-transform: uppercase;
+}
+
+/* ===== TOGETHER ===== */
+#s7 { background: radial-gradient(ellipse at center, rgba(10,42,94,0.8), var(--ink) 70%); }
+
+.pillars {
+  display: flex; justify-content: center;
+  gap: 22px; flex-wrap: wrap; margin: 40px 0;
+}
+.pill {
+  background: linear-gradient(180deg, rgba(212,160,23,0.09), rgba(139,26,42,0.05));
+  border: 1px solid rgba(212,160,23,0.28);
+  border-radius: 2px; padding: 28px 22px;
+  text-align: center; width: 165px;
+  transition: transform 0.3s;
+  position: relative;
+}
+.pill::before, .pill::after {
+  content: '';
+  position: absolute;
+  width: 16px; height: 16px;
+  border-color: rgba(212,160,23,0.35);
+  border-style: solid;
+}
+.pill::before { top: 6px; left: 6px; border-width: 1px 0 0 1px; }
+.pill::after  { bottom: 6px; right: 6px; border-width: 0 1px 1px 0; }
+.pill:hover { transform: translateY(-10px); }
+.pill .pi { font-size: 2.2rem; margin-bottom: 12px; }
+.pill .pl {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.55rem; letter-spacing: 0.2em;
+  color: var(--gold); text-transform: uppercase;
+}
+.pill .pv {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1rem; color: white; margin-top: 6px; font-weight: 700;
+}
+
+.prayer {
+  font-family: 'Spectral', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.2vw, 1.4rem);
+  line-height: 2.1; color: rgba(247,238,216,0.8);
+  text-align: center; max-width: 720px; margin: 0 auto;
+}
+
+.ribbon {
+  background: linear-gradient(135deg, var(--gold3), var(--gold), var(--gold3));
+  color: var(--ink);
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.65rem; letter-spacing: 0.3em;
+  text-transform: uppercase; padding: 12px 40px;
+  text-align: center; margin: 28px auto;
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  font-weight: 700;
+}
+
+/* ===== FOOTER ===== */
+#sf {
+  min-height: auto; padding: 70px 24px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--ink), #060300);
+  border-top: 1px solid rgba(212,160,23,0.2);
+}
+.fnames {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  background: linear-gradient(135deg, var(--gold2), #e87a8a, var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.fcross {
+  font-size: 2.8rem; color: var(--gold2);
+  filter: drop-shadow(0 0 20px var(--gold));
+  display: block; margin: 18px auto;
+  animation: divineGlow 3s ease-in-out infinite;
+}
+
+/* ===== SEP ===== */
+.sep {
+  display: flex; align-items: center;
+  gap: 14px; margin: 36px auto; max-width: 560px;
+}
+.sep::before,.sep::after {
+  content:''; flex:1; height:1px;
+  background: linear-gradient(to right, transparent, var(--gold3), var(--gold), var(--gold3), transparent);
+}
+.sepico { color: var(--gold); font-size: 1.1rem; }
+
+/* ===== REVEAL ===== */
+.rv {
+  opacity: 0; transform: translateY(36px);
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+.rv.on { opacity: 1; transform: none; }
+
+/* ===== FLOATING CHARS ===== */
+.floater {
+  position: fixed; pointer-events: none; z-index: 2;
+  animation: floatrise linear forwards;
+  opacity: 0;
+}
+@keyframes floatrise {
+  0%   { opacity:0; transform: translateY(0) rotate(0deg) scale(0.6); }
+  12%  { opacity:0.7; }
+  88%  { opacity:0.3; }
+  100% { opacity:0; transform: translateY(-85px) rotate(360deg) scale(1.1); }
+}
+
+/* ===== CLICK SPARKS ===== */
+.spark {
+  position: absolute; pointer-events: none;
+  animation: sparkfly linear forwards;
+  opacity: 0; z-index: 9999; font-size: 1.1rem;
+}
+@keyframes sparkfly {
+  0%   { opacity:0; transform: scale(0.3); }
+  15%  { opacity:1; }
+  100% { opacity:0; transform: scale(1.3) translateY(-60px); }
+}
+
+/* ===== SCAN LINES TEXTURE ===== */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0,0,0,0.03) 3px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none; z-index: 3;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  .mcard { padding: 32px 20px; }
+  .letter { padding: 40px 22px; }
+  .namepair { gap: 14px; }
+  .namebadge { padding: 16px 28px; }
+  .pillars { gap: 12px; }
+  .pill { width: 140px; padding: 20px 14px; }
+  .vgrid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- Background canvas -->
+<canvas id="bg"></canvas>
+
+<!-- Page frame ornaments -->
+<div class="page-frame"></div>
+<div class="corner corner-tl">&#10011;</div>
+<div class="corner corner-tr">&#10011;</div>
+<div class="corner corner-bl">&#10011;</div>
+<div class="corner corner-br">&#10011;</div>
+
+<!-- Nav dots -->
+<nav class="nav" id="navEl">
+  <div class="nd on"  data-s="s0"></div>
+  <div class="nd"     data-s="s1"></div>
+  <div class="nd"     data-s="s2"></div>
+  <div class="nd"     data-s="s3"></div>
+  <div class="nd"     data-s="s4"></div>
+  <div class="nd"     data-s="s5"></div>
+  <div class="nd"     data-s="s6"></div>
+  <div class="nd"     data-s="s7"></div>
+</nav>
+
+<!-- ============================= HERO ============================= -->
+<section id="s0">
+  <span class="hero-cross">&#10013;</span>
+  <h1 class="hero-main" id="heroTitle">God First</h1>
+  <p class="hero-script">Roshan &amp; Ammu &mdash; Bound by Christ&rsquo;s Love</p>
+
+  <div class="ornament-row rv">
+    <span class="ornament-sym">&#10022;</span>
+  </div>
+
+  <div class="mcard rv" style="text-align:center; max-width:680px;">
+    <div class="ic1"></div><div class="ic2"></div>
+    <div class="vbox">
+      <p class="vt">&ldquo;And now these three remain: faith, hope and love. But the greatest of these is love.&rdquo;</p>
+      <p class="vr">&mdash; 1 Corinthians 13:13</p>
+    </div>
+    <p class="bt" style="text-align:center;">
+      Two hearts. One faith. One purpose.<br>
+      <em>Roshan</em> <span class="hb">&#9829;</span> <em>Ammu</em> &mdash; walking together under the cross of Jesus Christ.
+    </p>
+  </div>
+
+  <div style="position:absolute;bottom:28px;left:50%;transform:translateX(-50%);text-align:center;opacity:0.5;animation:hugrock 2s ease-in-out infinite;">
+    <div style="font-family:'Cinzel Decorative',serif;font-size:0.6rem;letter-spacing:0.3em;color:var(--gold);text-transform:uppercase;">Scroll</div>
+    <div style="color:var(--gold);font-size:1.3rem;margin-top:4px;">&#8595;</div>
+  </div>
+</section>
+
+<!-- ============================= NAMES ============================= -->
+<section id="s1">
+  <div class="slabel rv">&#10013; Two Souls, One Love &#10013;</div>
+
+  <div class="namepair rv">
+    <div class="namebadge">
+      <div class="nb-role">His Name</div>
+      <div class="nb-name">Roshan</div>
+    </div>
+    <div class="hconn">&#10084;&#65039;</div>
+    <div class="namebadge">
+      <div class="nb-role">Her Name</div>
+      <div class="nb-name">Ammu</div>
+    </div>
+  </div>
+
+  <div class="mcard rv">
+    <div class="ic1"></div><div class="ic2"></div>
+    <h2 class="stitle" style="text-align:center;">
+      <span class="g">Christian Love</span> &mdash;<br>The Way God Designed It
+    </h2>
+    <p class="bt">
+      Roshan and Ammu are <strong>Christians</strong> &mdash; children of the Most High God, followers of Jesus Christ.
+      Their love is not built on feelings alone, but on a <em>solid rock</em> &mdash; the Word of God, the cross of Calvary,
+      and the Holy Spirit who unites two hearts into one testimony of His goodness.<br><br>
+      They put <strong>God FIRST</strong> &mdash; before anything, before anyone. That is the secret of a love that lasts.
+      It is a love that prays together, worships together, and trusts God in every storm.
+    </p>
+    <div class="sep"><span class="sepico">&#10013;</span></div>
+    <div class="vbox">
+      <p class="vt">&ldquo;But seek first his kingdom and his righteousness, and all these things will be given to you as well.&rdquo;</p>
+      <p class="vr">&mdash; Matthew 6:33</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= GOD SECTION ============================= -->
+<section id="s2">
+  <div class="godcircle">&#10013;</div>
+  <div class="slabel rv" style="text-align:center;">In Christ We Stand</div>
+  <h2 class="stitle rv" style="text-align:center;">
+    <span class="g">God Delivered</span> Roshan<br>
+    <span class="r">From Fear</span> &mdash; Yesterday
+  </h2>
+  <div class="mcard rv">
+    <div class="ic1"></div><div class="ic2"></div>
+    <p class="bt">
+      Yesterday, Roshan faced something that filled his heart with <em>fear</em>. The kind of fear that weighs down the soul
+      and whispers doubts in the dark. But God &mdash; our faithful, all-seeing, ever-present Father &mdash; <strong>stepped in</strong>.
+      He delivered. He protected. He brought peace where there was panic.<br><br>
+      This is not coincidence. This is <em>God&rsquo;s faithfulness</em>. The same God who parted the Red Sea,
+      who shut the mouths of lions for Daniel, who raised Jesus from the grave &mdash;
+      that same God <strong>fights for Roshan</strong> every single day.
+    </p>
+    <div class="vbox">
+      <p class="vt">&ldquo;The Lord is my light and my salvation &mdash; whom shall I fear? The Lord is the stronghold of my life &mdash; of whom shall I be afraid?&rdquo;</p>
+      <p class="vr">&mdash; Psalm 27:1</p>
+    </div>
+    <p class="bt">
+      Roshan, you are deeply loved by God. When fear knocks on the door of your heart,
+      <em>let faith answer</em>. God has never failed you and He never will.
+      You are not alone. He is your shield, your fortress, your ever-present help in trouble.
+    </p>
+    <div class="vbox">
+      <p class="vt">&ldquo;Do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you.&rdquo;</p>
+      <p class="vr">&mdash; Isaiah 41:10</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= KABADDI ============================= -->
+<section id="s3">
+  <div class="slabel rv" style="text-align:center;">For Ammu, The Warrior</div>
+  <div class="warrtitle rv">&#127942; Ammu &mdash; The True Champion &#127942;</div>
+  <div class="trophyrow rv">&#129354; &#128170; &#10013; &#128170; &#129354;</div>
+
+  <div class="mcard rv">
+    <div class="ic1"></div><div class="ic2"></div>
+    <p class="bt">
+      Yesterday, <strong>Ammu</strong> stepped onto the kabaddi field and fought with <em>everything she had</em>.
+      She ran, she struggled, she breathed courage into every play. She gave her <strong>100 percent</strong> &mdash;
+      body, mind, and heart. No one can ever take that away from her.<br><br>
+      The result showed second place. But the truth? <em>God watched every move.</em>
+      He saw what the scoreboard could never show &mdash; a young woman of extraordinary spirit,
+      fierce determination, and grace under pressure.
+    </p>
+
+    <div class="highlight-box">
+      <p class="bt" style="text-align:center; font-size:1.2rem;">
+        <span class="hb">&#10013;</span>&nbsp;
+        <em>God sees EVERYTHING. Not one act of injustice escapes His gaze.</em>
+        &nbsp;<span class="hb">&#10013;</span>
+      </p>
+    </div>
+
+    <div class="vbox">
+      <p class="vt">&ldquo;Do not take revenge, my dear friends, but leave room for God&rsquo;s wrath, for it is written: &lsquo;It is mine to avenge; I will repay,&rsquo; says the Lord.&rdquo;</p>
+      <p class="vr">&mdash; Romans 12:19</p>
+    </div>
+
+    <p class="bt">
+      Ammu, you do not need to carry the weight of the injustice done to you.
+      <strong>Jesus has seen it all.</strong> The God who brought down Goliath with one stone,
+      who brought justice for every innocent person in scripture &mdash;
+      He is <em>your God</em>. He is watching. He is keeping account.
+      You just keep walking with your head held high, because you fought with honour.<br><br>
+      <em>No medal can measure the value of a heart that does not give up.</em>
+    </p>
+
+    <div class="vbox">
+      <p class="vt">&ldquo;Let us not become weary in doing good, for at the proper time we will reap a harvest if we do not give up.&rdquo;</p>
+      <p class="vr">&mdash; Galatians 6:9</p>
+    </div>
+  </div>
+
+  <div class="ribbon rv">She gave 100% &mdash; God saw every single moment</div>
+</section>
+
+<!-- ============================= COMFORT ============================= -->
+<section id="s4">
+  <div class="slabel rv" style="text-align:center;">For Ammu&rsquo;s Pain Today</div>
+  <h2 class="stitle rv" style="text-align:center;">
+    <span class="r">Dear Ammu,</span><br>
+    <span class="g">You Are Not Alone</span>
+  </h2>
+  <div class="hugicon rv">&#129303;</div>
+
+  <div class="mcard rv">
+    <div class="ic1"></div><div class="ic2"></div>
+    <p class="bt">
+      Today was hard. The tears were real. The pain was real. What happened was wrong &mdash;
+      and it should never happen to you. You are a precious daughter of God,
+      <em>fearfully and wonderfully made</em>, worthy of love, of kindness, of safety.
+      No one has the right to hurt you.<br><br>
+      But hear this, Ammu: <strong>Jesus wept too.</strong> He knows what it feels like to be wronged,
+      to be misunderstood, to face cruelty from people who should have shown love.
+      He is sitting right beside you in your pain today. He catches every tear you cry.
+    </p>
+    <div class="vbox">
+      <p class="vt">&ldquo;He heals the brokenhearted and binds up their wounds.&rdquo;</p>
+      <p class="vr">&mdash; Psalm 147:3</p>
+    </div>
+    <p class="bt">
+      The pain you feel is not the end of your story. God is writing something
+      <em>beautiful</em> through every hard chapter. He does not waste a single tear.
+      Every wound becomes a testimony. Every storm becomes a story of His deliverance.
+      You are <strong>not defined</strong> by what happened to you today &mdash;
+      you are defined by <em>Whose you are</em>: a daughter of the King of Kings.
+    </p>
+    <div class="vbox">
+      <p class="vt">&ldquo;The Lord is close to the brokenhearted and saves those who are crushed in spirit.&rdquo;</p>
+      <p class="vr">&mdash; Psalm 34:18</p>
+    </div>
+    <div class="highlight-box" style="text-align:center;">
+      <p style="font-family:'Great Vibes',cursive;font-size:clamp(1.4rem,3vw,2.2rem);color:#e87a8a;">
+        God will take care of everything.<br>
+        <span style="color:var(--gold2);">Vengeance belongs to Him &mdash; and He is just.</span>
+      </p>
+    </div>
+    <div class="vbox">
+      <p class="vt">&ldquo;No weapon formed against you shall prosper, and every tongue that rises against you in judgement you shall condemn. This is the heritage of the servants of the Lord.&rdquo;</p>
+      <p class="vr">&mdash; Isaiah 54:17</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= LOVE LETTER ============================= -->
+<section id="s5">
+  <div class="slabel rv" style="text-align:center;">From Roshan&rsquo;s Heart</div>
+  <h2 class="stitle rv" style="text-align:center; margin-bottom:40px;">
+    <span class="g">A Letter</span> to My <span class="r">Ammu</span>
+  </h2>
+
+  <div class="letter rv">
+    <div class="ldate">Written with all my heart &#10013;</div>
+    <div class="lgreet">My dearest Ammu,</div>
+    <div class="lbody">
+      <p style="margin-bottom:18px;">
+        I don&rsquo;t know where to begin, because every time I think about you,
+        my heart gets too full for words. But I will try, because you deserve to hear it &mdash; every single word.
+      </p>
+      <p style="margin-bottom:18px;">
+        Ammu, you are the most extraordinary person I have ever known. You stepped onto that kabaddi field
+        yesterday and fought like a warrior. I watched you and I thought &mdash;
+        <em>this girl has the heart of a lion.</em>
+        You gave everything you had. Every breath. Every move. 100 percent, no holding back.
+        And I want you to know &mdash; <strong style="color:#e87a8a;">that is victory in God&rsquo;s eyes.</strong>
+      </p>
+      <p style="margin-bottom:18px;">
+        And today &mdash; today hurt me too, because seeing you hurt breaks my heart.
+        You did not deserve the pain you faced. You are precious. You are loved.
+        You are a daughter of the Most High God and no one &mdash; <em>no one</em> &mdash; has the right to make you cry.
+      </p>
+      <div class="vbox">
+        <p class="vt">&ldquo;You are altogether beautiful, my darling; there is no flaw in you.&rdquo;</p>
+        <p class="vr">&mdash; Song of Solomon 4:7</p>
+      </div>
+      <p style="margin-bottom:18px;">
+        Ammu, I am <em>so grateful</em> that God put you in my life.
+        I am <strong style="color:#e87a8a;">blessed</strong> &mdash; to love you and to be loved by you.
+        You make me want to be a better man, a better Christian, a better soul.
+        When I look at you, I see God&rsquo;s goodness. I see His grace. I see His artistry.
+      </p>
+      <p style="margin-bottom:18px;">
+        I stand with you. Not just in the sunshine days, but in the storms.
+        When you cry, I want to be the arms that hold you.
+        When you feel unseen, I want to remind you that <strong style="color:#e87a8a;">God sees you, and so do I.</strong>
+        When fear tries to come, I want us to pray together and watch it flee.
+      </p>
+      <div class="vbox">
+        <p class="vt">&ldquo;Though one may be overpowered, two can defend themselves. A cord of three strands is not quickly broken.&rdquo;</p>
+        <p class="vr">&mdash; Ecclesiastes 4:12</p>
+      </div>
+      <p style="margin-bottom:18px;">
+        We are that cord, Ammu &mdash; you, me, and Jesus in the middle.
+        As long as He is at the centre, nothing can break what God is building.
+        Our love is not just feelings. It is <em>faith. It is commitment. It is God&rsquo;s grace every day.</em>
+      </p>
+      <p>
+        So dry those beautiful eyes, my love. God is watching over you tonight.
+        He has not forgotten you. He has not left you.
+        And I am here &mdash; your Roshan &mdash; who thinks about you, prays for you,
+        and is grateful for you every single day.
+      </p>
+    </div>
+    <div class="lsign">Forever yours in Christ,<br>Roshan &#10013; &#10084;&#65039;</div>
+  </div>
+</section>
+
+<!-- ============================= VERSES GRID ============================= -->
+<section id="s6">
+  <div class="slabel rv" style="text-align:center;">Scripture for Every Situation</div>
+  <h2 class="stitle rv" style="text-align:center;">
+    <span class="g">God&rsquo;s Word</span> for<br>Roshan <span class="r">&amp;</span> Ammu
+  </h2>
+
+  <div class="vgrid rv">
+    <div class="vcard"><div class="vnum">1</div><div class="vico">&#128737;&#65039;</div><p class="vvt">&ldquo;The Lord will fight for you; you need only to be still.&rdquo;</p><p class="vvr">Exodus 14:14</p></div>
+    <div class="vcard"><div class="vnum">2</div><div class="vico">&#128170;</div><p class="vvt">&ldquo;I can do all things through Christ who strengthens me.&rdquo;</p><p class="vvr">Philippians 4:13</p></div>
+    <div class="vcard"><div class="vnum">3</div><div class="vico">&#10013;&#65039;</div><p class="vvt">&ldquo;For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.&rdquo;</p><p class="vvr">John 3:16</p></div>
+    <div class="vcard"><div class="vnum">4</div><div class="vico">&#127749;</div><p class="vvt">&ldquo;His mercies are new every morning; great is his faithfulness.&rdquo;</p><p class="vvr">Lamentations 3:23</p></div>
+    <div class="vcard"><div class="vnum">5</div><div class="vico">&#128538;&#65039;</div><p class="vvt">&ldquo;Peace I leave with you; my peace I give you. Do not let your hearts be troubled and do not be afraid.&rdquo;</p><p class="vvr">John 14:27</p></div>
+    <div class="vcard"><div class="vnum">6</div><div class="vico">&#10084;&#65039;</div><p class="vvt">&ldquo;Love is patient, love is kind. It does not envy, it does not boast, it is not proud.&rdquo;</p><p class="vvr">1 Corinthians 13:4</p></div>
+    <div class="vcard"><div class="vnum">7</div><div class="vico">&#11088;</div><p class="vvt">&ldquo;For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you, plans to give you hope and a future.&rdquo;</p><p class="vvr">Jeremiah 29:11</p></div>
+    <div class="vcard"><div class="vnum">8</div><div class="vico">&#9878;&#65039;</div><p class="vvt">&ldquo;Do not be overcome by evil, but overcome evil with good.&rdquo;</p><p class="vvr">Romans 12:21</p></div>
+    <div class="vcard"><div class="vnum">9</div><div class="vico">&#128591;</div><p class="vvt">&ldquo;Cast all your anxiety on him because he cares for you.&rdquo;</p><p class="vvr">1 Peter 5:7</p></div>
+    <div class="vcard"><div class="vnum">10</div><div class="vico">&#127942;</div><p class="vvt">&ldquo;But those who hope in the Lord will renew their strength. They will soar on wings like eagles.&rdquo;</p><p class="vvr">Isaiah 40:31</p></div>
+    <div class="vcard"><div class="vnum">11</div><div class="vico">&#127752;</div><p class="vvt">&ldquo;And we know that in all things God works for the good of those who love him.&rdquo;</p><p class="vvr">Romans 8:28</p></div>
+    <div class="vcard"><div class="vnum">12</div><div class="vico">&#128142;</div><p class="vvt">&ldquo;She is clothed with strength and dignity; she can laugh at the days to come.&rdquo;</p><p class="vvr">Proverbs 31:25</p></div>
+  </div>
+</section>
+
+<!-- ============================= TOGETHER ============================= -->
+<section id="s7">
+  <div class="slabel rv" style="text-align:center;">Built on the Rock</div>
+  <h2 class="stitle rv" style="text-align:center;">
+    <span class="g">Together</span> in Faith,<br>
+    <span class="r">Together</span> in Love
+  </h2>
+
+  <div class="pillars rv">
+    <div class="pill"><div class="pi">&#10013;&#65039;</div><div class="pl">Foundation</div><div class="pv">Jesus Christ</div></div>
+    <div class="pill"><div class="pi">&#128591;</div><div class="pl">Practice</div><div class="pv">Prayer First</div></div>
+    <div class="pill"><div class="pi">&#128214;</div><div class="pl">Guide</div><div class="pv">God&rsquo;s Word</div></div>
+    <div class="pill"><div class="pi">&#10084;&#65039;</div><div class="pl">Feeling</div><div class="pv">Pure Love</div></div>
+    <div class="pill"><div class="pi">&#128538;&#65039;</div><div class="pl">Strength</div><div class="pv">Holy Spirit</div></div>
+  </div>
+
+  <div class="mcard rv">
+    <div class="ic1"></div><div class="ic2"></div>
+    <p class="bt" style="text-align:center;">
+      A relationship built on God is <em>unshakeable</em>. The storms will come &mdash; they always do.
+      Opponents will cheat. People will hurt. Fear will knock.
+      But Roshan and Ammu have chosen to <strong>put God first</strong>, and that changes everything.<br><br>
+      The Bible says a cord of <em>three strands</em> &mdash; Roshan, Ammu, and Jesus &mdash;
+      is not quickly broken. Let God be the centre. Let His Word be the compass.
+      And let this love be <strong>a testimony</strong> that points others to Christ.
+    </p>
+    <div class="sep"><span class="sepico">&#10022;</span></div>
+    <div class="vbox">
+      <p class="vt">&ldquo;Above all, love each other deeply, because love covers over a multitude of sins.&rdquo;</p>
+      <p class="vr">&mdash; 1 Peter 4:8</p>
+    </div>
+    <div style="text-align:center; margin-top:28px;">
+      <p class="prayer">
+        Lord Jesus, cover Roshan and Ammu with your grace.<br>
+        Heal every wound. Dry every tear. Vindicate every injustice.<br>
+        Let their love glorify You. Let their lives be a light.<br>
+        In Jesus&rsquo; name &mdash; <strong>Amen.</strong>
+      </p>
+    </div>
+  </div>
+
+  <div class="ribbon rv" style="margin-top:36px;">
+    Jesus Christ &mdash; The Same Yesterday, Today &amp; Forever &bull; Hebrews 13:8
+  </div>
+</section>
+
+<!-- ============================= FOOTER ============================= -->
+<section id="sf">
+  <span class="fcross">&#10013;</span>
+  <div class="fnames">Roshan &#10084;&#65039; Ammu</div>
+  <p style="font-family:'Great Vibes',cursive;font-size:clamp(1.4rem,3vw,2rem);color:var(--gold2);margin:10px 0 28px;opacity:0.85;">
+    &ldquo;Two Christians, one love, one God &mdash; forever.&rdquo;
+  </p>
+  <div class="vbox" style="max-width:580px; margin: 0 auto 28px;">
+    <p class="vt">&ldquo;Neither height nor depth, nor anything else in all creation, will be able to separate us from the love of God that is in Christ Jesus our Lord.&rdquo;</p>
+    <p class="vr">&mdash; Romans 8:39</p>
+  </div>
+  <p style="font-family:'Spectral',serif;font-size:0.95rem;color:rgba(247,238,216,0.35);letter-spacing:0.1em;margin-top:24px;">
+    God sees. God knows. God loves. God fights. God wins. &#10013;
+  </p>
+  <p style="font-family:'Spectral',serif;font-size:0.75rem;color:rgba(247,238,216,0.15);letter-spacing:0.08em;margin-top:8px;">
+    Made with faith, hope &amp; love. Soli Deo Gloria.
+  </p>
+</section>
+
+<script>
+// ===== CURSOR =====
+const cur = document.getElementById('cur');
+const cur2 = document.getElementById('cur2');
+let mx = 0, my = 0, tx = 0, ty = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+});
+(function trail() {
+  tx += (mx - tx) * 0.13; ty += (my - ty) * 0.13;
+  cur2.style.left = tx + 'px'; cur2.style.top = ty + 'px';
+  requestAnimationFrame(trail);
+})();
+
+// ===== BACKGROUND CANVAS =====
+const cv = document.getElementById('bg');
+const cx = cv.getContext('2d');
+function resize() { cv.width = innerWidth; cv.height = innerHeight; }
+resize(); window.addEventListener('resize', resize);
+
+// Stars
+const stars = Array.from({length: 250}, () => ({
+  x: Math.random() * innerWidth,
+  y: Math.random() * innerHeight,
+  r: Math.random() * 1.6 + 0.2,
+  spd: Math.random() * 0.25 + 0.04,
+  tw: Math.random() * Math.PI * 2,
+  ts: Math.random() * 0.025 + 0.008,
+  col: ['#f2c84b','#e87a8a','#ffffff'][Math.floor(Math.random()*3)]
+}));
+
+// Nebula clouds
+const nebulae = Array.from({length: 5}, () => ({
+  x: Math.random(), y: Math.random(),
+  rx: Math.random() * 300 + 150,
+  ry: Math.random() * 200 + 100,
+  hue: [220, 350, 40][Math.floor(Math.random()*3)],
+  a: Math.random() * 0.04 + 0.01
+}));
+
+function drawBg() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+
+  // Nebulae
+  nebulae.forEach(n => {
+    const grd = cx.createRadialGradient(
+      n.x * cv.width, n.y * cv.height, 0,
+      n.x * cv.width, n.y * cv.height, Math.max(n.rx, n.ry)
+    );
+    grd.addColorStop(0, `hsla(${n.hue},70%,40%,${n.a})`);
+    grd.addColorStop(1, 'transparent');
+    cx.save();
+    cx.scale(1, n.ry / n.rx);
+    cx.beginPath();
+    cx.arc(n.x * cv.width, n.y * cv.height * (n.rx / n.ry), n.rx, 0, Math.PI * 2);
+    cx.fillStyle = grd;
+    cx.fill();
+    cx.restore();
+  });
+
+  // Stars
+  stars.forEach(s => {
+    s.tw += s.ts;
+    s.y -= s.spd;
+    if (s.y < -2) { s.y = cv.height + 2; s.x = Math.random() * cv.width; }
+    const a = 0.25 + 0.55 * Math.abs(Math.sin(s.tw));
+    cx.globalAlpha = a;
+    cx.fillStyle = s.col;
+    cx.beginPath();
+    cx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    cx.fill();
+    cx.globalAlpha = 1;
+  });
+
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+
+// ===== REVEAL ON SCROLL =====
+const rvEls = document.querySelectorAll('.rv');
+const rvObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold: 0.08 });
+rvEls.forEach(el => rvObs.observe(el));
+
+// ===== NAV DOTS =====
+const dots = document.querySelectorAll('.nd');
+const sids = ['s0','s1','s2','s3','s4','s5','s6','s7'];
+dots.forEach((d, i) => {
+  d.addEventListener('click', () => {
+    document.getElementById(sids[i]).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+const secObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const i = sids.indexOf(e.target.id);
+      dots.forEach(d => d.classList.remove('on'));
+      if (i >= 0) dots[i].classList.add('on');
+    }
+  });
+}, { threshold: 0.4 });
+sids.forEach(id => { const el = document.getElementById(id); if (el) secObs.observe(el); });
+
+// ===== VERSE CARDS STAGGER =====
+const vcards = document.querySelectorAll('.vcard');
+vcards.forEach(c => { c.style.opacity = '0'; c.style.transform = 'translateY(28px)'; c.style.transition = 'opacity 0.6s ease, transform 0.6s ease'; });
+const vcObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const i = Array.from(vcards).indexOf(e.target);
+      setTimeout(() => {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'none';
+      }, i * 70);
+    }
+  });
+}, { threshold: 0.05 });
+vcards.forEach(c => vcObs.observe(c));
+
+// ===== PILLARS STAGGER =====
+const pills = document.querySelectorAll('.pill');
+pills.forEach(p => { p.style.opacity='0'; p.style.transform='translateY(36px)'; p.style.transition='opacity 0.7s ease, transform 0.7s ease'; });
+if (pills.length > 0) {
+  const pillObs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      pills.forEach((p, i) => setTimeout(() => { p.style.opacity='1'; p.style.transform='none'; }, i * 110));
+    }
+  }, { threshold: 0.2 });
+  pillObs.observe(pills[0].parentElement);
+}
+
+// ===== FLOATING AMBIENT PARTICLES =====
+const psyms = ['\u271D','\u2764','\u2726','\u2022'];
+const pcols = ['#d4a017','#e87a8a','#f2c84b','rgba(255,255,255,0.6)'];
+function makeFloat() {
+  const f = document.createElement('div');
+  f.className = 'floater';
+  const useSym = Math.random() < 0.3;
+  if (useSym) {
+    f.textContent = psyms[Math.floor(Math.random() * psyms.length)];
+    f.style.color = pcols[Math.floor(Math.random() * pcols.length)];
+    f.style.fontSize = (Math.random() * 14 + 7) + 'px';
+  } else {
+    const s = Math.random() * 5 + 2;
+    f.style.width = s + 'px'; f.style.height = s + 'px';
+    f.style.borderRadius = '50%';
+    f.style.background = pcols[Math.floor(Math.random() * pcols.length)];
+  }
+  f.style.left = Math.random() * 100 + 'vw';
+  f.style.top = (80 + Math.random() * 20) + 'vh';
+  const dur = Math.random() * 8 + 5;
+  f.style.animationDuration = dur + 's';
+  f.style.animationDelay = '0s';
+  document.body.appendChild(f);
+  setTimeout(() => { if (f.parentNode) f.remove(); }, (dur + 1) * 1000);
+}
+for (let i = 0; i < 20; i++) setTimeout(makeFloat, i * 600);
+setInterval(makeFloat, 900);
+
+// ===== CLICK SPARKS =====
+const spkSyms = ['\u2764\uFE0F','\u271D','\u2728','\uD83D\uDC9B','\u2726'];
+document.addEventListener('click', e => {
+  for (let i = 0; i < 6; i++) {
+    const sp = document.createElement('div');
+    sp.className = 'spark';
+    sp.textContent = spkSyms[Math.floor(Math.random() * spkSyms.length)];
+    sp.style.left = (e.clientX + (Math.random() * 44 - 22) + window.scrollX) + 'px';
+    sp.style.top  = (e.clientY + (Math.random() * 24 - 12) + window.scrollY) + 'px';
+    sp.style.animationDuration = (Math.random() * 0.8 + 0.8) + 's';
+    sp.style.animationDelay   = (i * 0.06) + 's';
+    sp.style.position = 'absolute';
+    document.body.appendChild(sp);
+    setTimeout(() => { if (sp.parentNode) sp.remove(); }, 2000);
+  }
+});
+
+// ===== HERO MOUSE PARALLAX =====
+const hero = document.getElementById('s0');
+hero.addEventListener('mousemove', e => {
+  const r = hero.getBoundingClientRect();
+  const xp = ((e.clientX - r.left) / r.width * 100).toFixed(1);
+  const yp = ((e.clientY - r.top)  / r.height * 100).toFixed(1);
+  hero.style.background = `radial-gradient(ellipse at ${xp}% ${yp}%, #1a2f6e 0%, #0d1535 45%, #0c0804 100%)`;
+});
+
+// ===== TIME GREETING =====
+const ht = document.getElementById('heroTitle');
+if (ht) {
+  const h = new Date().getHours();
+  if      (h < 5)  ht.textContent = 'God First \u2014 Even Now';
+  else if (h < 12) ht.textContent = 'Good Morning \u2014 God First';
+  else if (h < 17) ht.textContent = 'God First \u2014 Always';
+  else if (h < 21) ht.textContent = 'Good Evening \u2014 God First';
+  else             ht.textContent = 'God First \u2014 Even Tonight';
+}
+
+// ===== KABADDI SECTION SPARKS =====
+const ks = document.getElementById('s3');
+if (ks) {
+  setInterval(() => {
+    const sp = document.createElement('div');
+    sp.style.cssText = `position:absolute;width:5px;height:5px;background:${Math.random()<0.5?'#d4a017':'#e87a8a'};border-radius:50%;left:${Math.random()*100}%;top:${Math.random()*100}%;pointer-events:none;animation:floatrise 3s ease forwards;z-index:5;opacity:0;`;
+    ks.appendChild(sp);
+    setTimeout(() => { if (sp.parentNode) sp.remove(); }, 3100);
+  }, 350);
+}
+
+// ===== LETTER SUBTLE GLOW =====
+const lp = document.querySelector('.letter');
+if (lp) {
+  let t = 0;
+  setInterval(() => {
+    t += 0.015;
+    const g = (0.03 + 0.018 * Math.sin(t)).toFixed(4);
+    lp.style.boxShadow = `0 30px 100px rgba(0,0,0,0.6), 0 0 40px rgba(212,160,23,${g})`;
+  }, 40);
+}
+</script>
+</body>
+</html>
